@@ -21,4 +21,18 @@ FileMap is developed around several characteristic themes:
 
 h2.  [[Examples]]
 
-h2. [[Installation]]
+Please see the [[Examples]] page.
+
+h2. Installation
+
+No real "installation" is required.  
+
+# Download the "fm" command (a Python script) to the computer you will use to launch computations. 
+# Create a "filemap.conf" file describing the nodes you are using. 
+# Run "fm init" once to prepare necessary directory structures on each node.   
+# Copy "fm" to each node in the computation and make sure it is in your PATH on each node.
+
+h3. Dependencies
+
+* Python
+* OpenSSH >= 4.0
