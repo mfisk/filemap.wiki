@@ -19,7 +19,7 @@ FileMap is developed around several characteristic themes:
 #  No privileged user access or software installation required
 #  Support multiple coalitions of participating systems
 
-h4.  Examples
+h2.  Examples
 
 The classic map-reduce example is to compute word frequency in a text corpus:
 
