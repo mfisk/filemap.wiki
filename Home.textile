@@ -16,17 +16,23 @@ FileMap is developed around several characteristic themes:
 #  Language & tool-chain agnostic.  
 ** Reuse existing domain-specific and POSIX file processing tools.  
 ** Processing elements are executable programs rather than Java classes like Hadoop. This means you can use existing tools like ''grep'',  ''awk'', and "tcpdump" in your processing.  
+#  Caching of intermediate results
+** Allows users to iteratively refine queries while agressively reusing previous results
+** In multi-user environments, allows users to leverage the results of each other's queries
+#  Data replication
+** End-to-end data replication rather than relying on RAID5 and other per-node availability mechanisms
+#  Streaming jobs where processing continues on new data as soon as it arrives
+** Partial-file support coming soon
+#  Dynamic creation of clusters
+** A simple config file describes the nodes participating in a computation.  Different users or different tasks can use different sets of nodes.
+#  No privileged user access or software installation required. 
+** A single Python script and non-root ssh access to each node is all that is required.
+** Low-bandwidth shared directory (e.g. NFS home dir) used for synchronization (not data storage) across nodes
 #  Don't re-invent the wheel
 ** Thin layer on top of a POSIX (Linux, Unix, MacOS, etc.) environment.
 ** Use OpenSSH for network communication and authentication
 ** Use existing file systems & access control systems
-#  Caching of intermediate results
-#  Data replication
-#  Streaming jobs where processing continues on new data as soon as it arrives
-** Partial-file support coming soon
-#  No privileged user access or software installation required. 
-** A single Python script and non-root ssh access to each node is all that is required.
-#  Support multiple coalitions of participating systems
+
 
 h2.  [[Examples]]
 
