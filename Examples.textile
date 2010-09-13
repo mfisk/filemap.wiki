@@ -35,216 +35,147 @@ Finally, the output of each sorted partition is passed to a "<tt>uniq -c</tt>" i
 Let's do some directory listings to look at the input and intermediate files.  The format is very similar to traditional POSIX <tt>ls</tt>, but with a few differences.  First, the second column, which would be a hard-link count normally, shows which nodes contained the file or directory (<tt>*</tt> means all nodes).  If more than one node contains a file of the same size, permissions, and ownership, then the file's modification time is not shown (since it is unlikely to be the same for all nodes).  Also, directories are always considered to have a 0 size.
 
 <pre style="height: 300px; overflow: scroll">
-$ fm ls /etext/* /etext/*/*/* /reduce/*
--rw-r--r--   2    mfisk    wheel  82910 May 18  2003 /etext/gryms10.txt
--rwxr-xr-x   2    mfisk    wheel  88862 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   *    mfisk    wheel      0            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x 1,2    mfisk    wheel      0            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   *    mfisk    wheel  14360            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   *    mfisk    wheel   7794            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel   8710            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel   9457            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel   8994            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  11063            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  12434            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel   8735            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel   7315            - /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rw-r--r--   1    mfisk    wheel 761240 Jun 13  2006 /etext/leave10.txt
--rwxr-xr-x   1    mfisk    wheel 808239 Jan 04 21:39 /etext/leave10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/leave10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/leave10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.new
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/leave10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/leave10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rw-r--r--   2    mfisk    wheel 123953 Jun 28  2003 /etext/mysky10.txt
--rwxr-xr-x   2    mfisk    wheel 131993 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   *    mfisk    wheel      0            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x 1,2    mfisk    wheel      0            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   *    mfisk    wheel  20952            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   *    mfisk    wheel  10277            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel  12864            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel  12786            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel  15778            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  14487            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  20991            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel  11759            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  12099            - /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/mysky10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rw-r--r--   2    mfisk    wheel 544127 Jul 25  2003 /etext/shplk10.txt
--rwxr-xr-x   2    mfisk    wheel 574994 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   *    mfisk    wheel      0            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x 1,2    mfisk    wheel      0            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  87239 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rw-r--r--   0    mfisk    wheel  20480 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    902 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  44811 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
--rw-r--r-- 0,1    mfisk    wheel  12288            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
-
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  55636 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rw-r--r--   1    mfisk    wheel  28672 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  59864 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rw-r--r--   1    mfisk    wheel  40960 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  74151 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rw-r--r--   1    mfisk    wheel  65536 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  59487 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rw-r--r--   0    mfisk    wheel  57344 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  84918            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 1,2    mfisk    wheel  57945            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r-- 0,2    mfisk    wheel  50943            - /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/shplk10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rw-r--r--   1    mfisk    wheel 147020 Jul 02  2003 /etext/spoem10.txt
--rwxr-xr-x   1    mfisk    wheel 158183 Jan 04 21:39 /etext/spoem10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/spoem10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/spoem10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.new
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/spoem10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:39 /etext/spoem10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rw-r--r--   2    mfisk    wheel 685019 Sep 03  2003 /etext/sread10.txt
--rwxr-xr-x   2    mfisk    wheel 725916 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0
-drwxr-xr-x   *    mfisk    wheel      0            - /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d
--rwxr-xr-x 1,2    mfisk    wheel      0            - /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.0.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   1    mfisk    wheel  57344 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rw-r--r--   2    mfisk    wheel 132505 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rw-r--r--   0    mfisk    wheel  53248 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.1.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  55629 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
--rw-r--r-- 0,1    mfisk    wheel  20480            - /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.2.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  63022 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rw-r--r--   1    mfisk    wheel  32768 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.3.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  72464 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rw-r--r--   1    mfisk    wheel  45056 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    212 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.4.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  84937 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rw-r--r--   1    mfisk    wheel  53248 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.5.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  74413 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rw-r--r--   0    mfisk    wheel  53248 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.6.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel 113323 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7
--rw-r--r--   0    mfisk    wheel  94208 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.7.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  66929 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8
--rw-r--r--   1    mfisk    wheel  57344 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel    106 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.8.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rw-r--r--   2    mfisk    wheel  62694 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9
--rw-r--r--   0    mfisk    wheel  53248 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.9.d/=25=28FM=29=20_local=20restore=20=2Ds.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.0.d/fm=20split=20=2Dn=209.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:39 /etext/sread10.txt.d/sed=20=2Df=20words=2Esed.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.0.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.0.0.d/uniq=20=2Dc.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.0.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.0.stderr
--rwxr-xr-x   2    mfisk    wheel 255056 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.1.0
--rwxr-xr-x   2    mfisk    wheel  28640 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.1.0.d/uniq=20=2Dc.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.1.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.1.stderr
--rwxr-xr-x   2    mfisk    wheel 118511 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.2.0
--rwxr-xr-x   2    mfisk    wheel  27978 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.2.0.d/uniq=20=2Dc.0
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.2.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   2    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.2.stderr
--rwxr-xr-x   1    mfisk    wheel  83015 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.3.0
--rwxr-xr-x   1    mfisk    wheel  22150 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.3.0.d/uniq=20=2Dc.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.3.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.3.stderr
--rwxr-xr-x   1    mfisk    wheel 108261 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.4.0
--rwxr-xr-x   1    mfisk    wheel  23047 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.4.0.d/uniq=20=2Dc.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.4.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.4.stderr
--rwxr-xr-x   1    mfisk    wheel 143558 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.5.0
--rwxr-xr-x   1    mfisk    wheel  23700 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.5.0.d/uniq=20=2Dc.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.5.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.5.stderr
--rwxr-xr-x   0    mfisk    wheel 136142 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.6.0
--rwxr-xr-x   0    mfisk    wheel  24772 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.6.0.d/uniq=20=2Dc.0
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.6.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.6.stderr
--rwxr-xr-x   0    mfisk    wheel 212552 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.7.0
--rwxr-xr-x   0    mfisk    wheel  25900 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.7.0.d/uniq=20=2Dc.0
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.7.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.7.stderr
--rwxr-xr-x   1    mfisk    wheel 135783 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.8.0
--rwxr-xr-x   1    mfisk    wheel  27814 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.8.0.d/uniq=20=2Dc.0
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.8.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   1    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.8.stderr
--rwxr-xr-x   0    mfisk    wheel 123606 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.9.0
--rwxr-xr-x   0    mfisk    wheel  27030 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.9.0.d/uniq=20=2Dc.0
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.9.0.d/uniq=20=2Dc.stderr
--rwxr-xr-x   0    mfisk    wheel      0 Jan 04 21:40 /reduce/gwoyaVtC5uUIp0UtYhzRMXGEtHI.9.stderr
+$ ./fm ls -n /etext/* /etext/* /etext/*/* /etext/*/*/* /etext/*/*/*/* /etext/*/*/*/*/* /reduce/*/* /reduce/*/*/* reduce/*/*/*/* reduce/*/*/*/*/*  | grep '^-'
+-rw-r--r--     20a    mfisk    ydata  8.3e4 May 18  2003 /etext/gryms10.txt
+-rwxrwxr-x     20a    mfisk    ydata  8.9e4 Jan 02 17:10 /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
+-rwxrwxr-x 10b,20a    mfisk    ydata      0            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/0
+-rw-rw-r-- 20a,24a    mfisk    ydata  1.6e4            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/1
+-rw-rw-r-- 20a,26a    mfisk    ydata  1.1e4            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/2
+-rw-rw-r-- 10a,20a    mfisk    ydata  8.9e3            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/3
+-rw-rw-r-- 20a,21a    mfisk    ydata  7.6e3            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/4
+-rw-rw-r-- 10a,20a    mfisk    ydata  7.2e3            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/5
+-rw-rw-r-- 10b,20a    mfisk    ydata    1e4            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/6
+-rw-rw-r-- 10b,20a    mfisk    ydata  9.7e3            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/7
+-rw-rw-r-- 20a,32a    mfisk    ydata  5.8e3            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/8
+-rw-rw-r-- 20a,29a    mfisk    ydata  1.3e4            - /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/9
+-rw-rw-r--     20a    mfisk    ydata  2.3e2 Jan 02 17:10 /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/status
+-rwxrwxr-x     20a    mfisk    ydata      0 Jan 02 17:10 /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/stderr
+-rw-rw-r--     20a    mfisk    ydata  2.2e2 Jan 02 17:10 /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
+-rwxrwxr-x     20a    mfisk    ydata      0 Jan 02 17:10 /etext/gryms10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
+-rw-r--r--     23a    mfisk    ydata  1.2e5 Jun 28  2003 /etext/mysky10.txt
+-rwxrwxr-x     23a    mfisk    ydata  1.3e5 Jan 02 17:10 /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
+-rwxrwxr-x 10b,23a    mfisk    ydata      0            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/0
+-rw-rw-r-- 23a,24a    mfisk    ydata  2.1e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/1
+-rw-rw-r-- 23a,26a    mfisk    ydata  1.7e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/2
+-rw-rw-r-- 10a,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/3
+-rw-rw-r-- 21a,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/4
+-rw-rw-r-- 10a,23a    mfisk    ydata  1.2e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/5
+-rw-rw-r-- 10b,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/6
+-rw-rw-r-- 10b,23a    mfisk    ydata  1.2e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/7
+-rw-rw-r-- 23a,32a    mfisk    ydata  9.7e3            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/8
+-rw-rw-r-- 23a,29a    mfisk    ydata  1.8e4            - /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/9
+-rw-rw-r--     23a    mfisk    ydata  2.5e2 Jan 02 17:10 /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/status
+-rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:10 /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/stderr
+-rw-rw-r--     23a    mfisk    ydata  2.3e2 Jan 02 17:10 /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
+-rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:10 /etext/mysky10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
+-rw-r--r--     23a    mfisk    ydata  5.4e5 Jul 25  2003 /etext/shplk10.txt
+-rwxrwxr-x     23a    mfisk    ydata  5.7e5 Jan 02 17:10 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
+-rwxrwxr-x 10b,23a    mfisk    ydata      0            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/0
+-rw-rw-r-- 23a,24a    mfisk    ydata  8.4e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/1
+-rw-rw-r-- 23a,26a    mfisk    ydata  7.5e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/2
+-rw-rw-r-- 10a,23a    mfisk    ydata  6.2e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/3
+-rw-rw-r-- 21a,23a    mfisk    ydata    6e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/4
+-rw-rw-r-- 10a,23a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/5
+-rw-rw-r-- 10b,23a    mfisk    ydata  7.6e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/6
+-rw-rw-r-- 10b,23a    mfisk    ydata  6.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/7
+-rw-rw-r-- 23a,32a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/8
+-rw-rw-r-- 23a,29a    mfisk    ydata  6.9e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/9
+-rw-rw-r--     23a    mfisk    ydata  2.4e2 Jan 02 17:10 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/status
+-rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:10 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/stderr
+-rw-rw-r--     23a    mfisk    ydata  2.4e2 Jan 02 17:10 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
+-rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:10 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
+-rw-r--r--     10b    mfisk    ydata  1.5e5 Jul 02  2003 /etext/spoem10.txt
+-rwxrwxr-x     10b    mfisk    ydata  1.6e5 Jan 02 17:10 /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
+-rwxrwxr-x       *    mfisk    ydata      0            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/0
+-rw-rw-r-- 10b,24a    mfisk    ydata  2.9e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/1
+-rw-rw-r-- 10b,26a    mfisk    ydata  2.1e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/2
+-rw-rw-r-- 10a,10b    mfisk    ydata  1.6e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/3
+-rw-rw-r-- 10b,21a    mfisk    ydata  1.5e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/4
+-rw-rw-r-- 10a,10b    mfisk    ydata  1.2e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/5
+-rw-rw-r--       *    mfisk    ydata  1.9e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/6
+-rw-rw-r--       *    mfisk    ydata  1.5e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/7
+-rw-rw-r-- 10b,32a    mfisk    ydata  1.1e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/8
+-rw-rw-r-- 10b,29a    mfisk    ydata    2e4            - /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/9
+-rw-rw-r--     10b    mfisk    ydata  2.4e2 Jan 02 17:10 /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/stderr
+-rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:10 /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /etext/spoem10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
+-rw-r--r--     18a    mfisk    ydata  6.9e5 Sep 03  2003 /etext/sread10.txt
+-rwxrwxr-x     18a    mfisk    ydata  7.3e5 Jan 02 17:10 /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
+-rwxrwxr-x 10b,18a    mfisk    ydata      0            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/0
+-rw-rw-r-- 18a,24a    mfisk    ydata  1.3e5            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/1
+-rw-rw-r-- 18a,26a    mfisk    ydata  1.1e5            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/2
+-rw-rw-r-- 10a,18a    mfisk    ydata  7.2e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/3
+-rw-rw-r-- 18a,21a    mfisk    ydata  6.8e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/4
+-rw-rw-r-- 10a,18a    mfisk    ydata  5.7e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/5
+-rw-rw-r-- 10b,18a    mfisk    ydata  8.1e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/6
+-rw-rw-r-- 10b,18a    mfisk    ydata  6.7e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/7
+-rw-rw-r-- 18a,32a    mfisk    ydata    5e4            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/8
+-rw-rw-r-- 18a,29a    mfisk    ydata    1e5            - /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/9
+-rw-rw-r--     18a    mfisk    ydata  2.3e2 Jan 02 17:10 /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/status
+-rwxrwxr-x     18a    mfisk    ydata      0 Jan 02 17:10 /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20split=20=2Dn=209/stderr
+-rw-rw-r--     18a    mfisk    ydata  2.3e2 Jan 02 17:10 /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
+-rwxrwxr-x     18a    mfisk    ydata      0 Jan 02 17:10 /etext/sread10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/0
+-rw-rw-r--     10b    mfisk    ydata    2e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/stderr
+-rwxrwxr-x     24a    mfisk    ydata  2.8e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/0
+-rw-rw-r--     24a    mfisk    ydata  2.2e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/status
+-rwxrwxr-x     24a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/stderr
+-rwxrwxr-x     26a    mfisk    ydata  2.3e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/0
+-rw-rw-r--     26a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/status
+-rwxrwxr-x     26a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/stderr
+-rwxrwxr-x     10a    mfisk    ydata  1.7e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/0
+-rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/status
+-rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/stderr
+-rwxrwxr-x     21a    mfisk    ydata  1.6e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/0
+-rw-rw-r--     21a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/status
+-rwxrwxr-x     21a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/stderr
+-rwxrwxr-x     10a    mfisk    ydata  1.3e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/0
+-rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/status
+-rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/stderr
+-rwxrwxr-x     10b    mfisk    ydata    2e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/0
+-rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/stderr
+-rwxrwxr-x     10b    mfisk    ydata  1.7e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/0
+-rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/stderr
+-rwxrwxr-x     32a    mfisk    ydata  1.2e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/0
+-rw-rw-r--     32a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/status
+-rwxrwxr-x     32a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/stderr
+-rwxrwxr-x     29a    mfisk    ydata  2.2e5 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/0
+-rw-rw-r--     29a    mfisk    ydata  2.3e2 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/status
+-rwxrwxr-x     29a    mfisk    ydata      0 Jan 02 17:10 /reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/stderr
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/0.d/uniq=20=2Dc/0
+-rw-rw-r--     10b    mfisk    ydata  2.1e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/0/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     24a    mfisk    ydata  4.1e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/0.d/uniq=20=2Dc/0
+-rw-rw-r--     24a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     24a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/1/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     26a    mfisk    ydata  3.9e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/0.d/uniq=20=2Dc/0
+-rw-rw-r--     26a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     26a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/2/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     10a    mfisk    ydata  3.7e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/0.d/uniq=20=2Dc/0
+-rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/3/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     21a    mfisk    ydata    4e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/0.d/uniq=20=2Dc/0
+-rw-rw-r--     21a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     21a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/4/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     10a    mfisk    ydata  3.7e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/0.d/uniq=20=2Dc/0
+-rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/5/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     10b    mfisk    ydata  3.7e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/0.d/uniq=20=2Dc/0
+-rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/6/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     10b    mfisk    ydata  3.9e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/0.d/uniq=20=2Dc/0
+-rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/7/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     32a    mfisk    ydata  3.7e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/0.d/uniq=20=2Dc/0
+-rw-rw-r--     32a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     32a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/8/0.d/uniq=20=2Dc/stderr
+-rwxrwxr-x     29a    mfisk    ydata  3.9e4 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/0.d/uniq=20=2Dc/0
+-rw-rw-r--     29a    mfisk    ydata  2.3e2 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/0.d/uniq=20=2Dc/status
+-rwxrwxr-x     29a    mfisk    ydata      0 Jan 02 17:10 reduce/72SlwNlyAiOomzjZgUrIbZkVghs/9/0.d/uniq=20=2Dc/stderr
 </pre>
 
 As you see, the output of a map operation is put in a file whose name is the map operation and whose location is a subdirectory of the input file (subdirectories have the same name as the input file, but with a <tt>.d</tt> added to the end).  For example, the input file <tt>/etext/gryms10.txt</tt> was used as an input to the "<tt>sed -f words.sed</tt> operation, so the <i>stdout</i> of that operation would be "<tt>/etext/gryms10.txt/sed -f words.sed.0</tt>".  To simplify filenames, the <a href="http://en.wikipedia.org/wiki/Quoted_printable">Quoted-Printable</a> encoding is used for all but simple alphanumeric characters in the filename.  Thus, the actual file name is <tt>sed=20=2Df=20words=2Esed.0</tt>.  In addition, you will find a file with the <tt>.stderr</tt> extension that contains the <i>stderr</i> output from the process.  At the completion of a map operation, any <tt>stderr</tt> files for any stage of the entire pipeline are displayed. 
