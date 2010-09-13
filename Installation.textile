@@ -1,0 +1,15 @@
+No real "installation" is required.  
+
+  # Download the "<a href="http://github.com/mfisk/filemap/raw/master/fm"><tt>fm</tt></a>" command (a Python script) to the computer you will use to launch computations. 
+  # Create a "<a href="http://github.com/mfisk/filemap/raw/master/filemap.conf"><tt>filemap.conf</tt</a>" file describing the nodes you are using. 
+  # Run "<tt>fm init</tt>" once to prepare necessary directory structures on each node.   
+  # Copy "<tt>fm</tt>" to each node in the computation and make sure it is in your <tt>PATH</tt> on each node.
+
+You can download a [http://github.com/mfisk/filemap/tarball/master tarball of the current code].
+
+<h3>Dependencies</h3>
+
+* Python >= 2.4 (requires subprocess module)
+* OpenSSH
+* rsync
+* bash
