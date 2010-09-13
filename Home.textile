@@ -19,22 +19,6 @@ FileMap is developed around several characteristic themes:
 #  No privileged user access or software installation required
 #  Support multiple coalitions of participating systems
 
-h2.  Examples
+h2.  [[Examples]]
 
-The classic map-reduce example is to compute word frequency in a text corpus:
-
-<pre><code>fm map -i "/checkov/*" "sed -f words.sed | fm split -n 9 |> sort | uniq -c"
-</code></pre>
-
-Let's walk through this example step-by-step:  First, the FileMap command is "fm".  You must always specify a sub-command and in this case it is "map", which is used to specify and execute a computation.  The "-i" option specifies a wildcard expression that specifies the input files to process.   The remainder of the command is an execution pipeline that is applied to each input file.   While the Unix pipe (|) symbol is used, each element of the pipeline is actually passed an input filename (the original or intermediate results) and has its stdout and stderr saved in files.   
-
-The first pipeline element uses <i>sed</i> to extract a list of words, one per line, from a text document.  The <i>words.sed</i> script is as follows:
-<pre><code>s/[\"\(\'\-\/]*\([a-zA-Z]*\) */\1\
-/g
-</code></pre>
-
-The "fm split" command partitions an input file into a specified number of files (9 in this case).  In this case, a hash is computed on each input line to determine which output partition the line belongs to.  Importantly, the same input word always gets put in the same partition.   Commands that know how to partition data use the FMOUTPUT environment variable to obtain the output filename base.  To that base, they add an extension number for the partition (in this case .1 through .9).  
-
-The "|>" operator is a reduce operation.   First, all of the input files prior to this point in the pipeline are redistributed among the nodes.   All files with the same suffix will be stored to the same node(s).  The command on the right-hand side of the "|>" operator is responsible for reducing all of the input files for a given partition.  This means that it will be executed with a list of input files constituting a partition.  Each partition is processed separately (in parallel).   In the case of the Unix "sort" command, it produces a single sorted output from multiple inputs.  
-
-Finally, the output of each sorted partition is passed to a "uniq -c" instance, which is the Unix command to tally up the number of identical consecutive lines (words in this case).  The "fm map" command implicitly concatenates the outputs of the last stage of the pipeline and outputs them to stdout.  In this case, this prints our final word frequency list.
+h2. [[Installation]]
