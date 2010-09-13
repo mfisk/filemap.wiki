@@ -10,7 +10,7 @@ Let's walk through this example step-by-step:  First, the FileMap command is "fm
 fm store /tmp/*.txt /etext/
 </code></pre>
 
-If you want to follow along, you can download a few e-texts from <a href="http://www.gutenberg.org/">Project Gutenberg</a:
+If you want to follow along, you can download a few e-texts from <a href="http://www.gutenberg.org/">Project Gutenberg</a>:
 
 <pre><code>cd /tmp
 for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget http://www.gutenberg.org/dirs/etext05/$f.txt; done
