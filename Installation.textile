@@ -5,7 +5,7 @@ No real "installation" is required.
   # Run "<tt>fm init</tt>" once to prepare necessary directory structures on each node.   
   # Copy "<tt>fm</tt>" to each node in the computation and make sure it is in your <tt>PATH</tt> on each node.
 
-You can download a [http://github.com/mfisk/filemap/tarball/master tarball of the current code].
+You can download a <a href="http://github.com/mfisk/filemap/tarball/master">tarball</a> of the current code.
 
 <h3>Dependencies</h3>
 
