@@ -1,6 +1,3 @@
-
-"Documentation":http://code.google.com/p/filemap/wiki/FileMap  and "Bug Tracking":http://code.google.com/p/filemap/issues/list hosted at "Google Code":http://code.google.com/p/filemap/wiki/FileMap
-
 FileMap is a file-based map-reduce system for data-parallel computation.
 
 <h2>Why Map-Reduce?</h2>
