@@ -34,7 +34,7 @@ Finally, the output of each sorted partition is passed to a "<tt>uniq -c</tt>" i
 
 Let's do some directory listings to look at the input and intermediate files.  The format is very similar to traditional POSIX <tt>ls</tt>, but with a few differences.  First, the second column, which would be a hard-link count normally, shows which nodes contained the file or directory (<tt>*</tt> means all nodes).  If more than one node contains a file of the same size, permissions, and ownership, then the file's modification time is not shown (since it is unlikely to be the same for all nodes).  Also, directories are always considered to have a 0 size.
 
-<pre>
+<pre style="height: 300px; overflow: scroll">
 $ fm ls /etext/* /etext/*/*/* /reduce/*
 -rw-r--r--   2    mfisk    wheel  82910 May 18  2003 /etext/gryms10.txt
 -rwxr-xr-x   2    mfisk    wheel  88862 Jan 04 21:39 /etext/gryms10.txt.d/sed=20=2Df=20words=2Esed.0
