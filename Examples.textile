@@ -22,7 +22,8 @@ The first pipeline element uses <i>sed</i> to extract a list of words, one per l
 
 <pre><code>s/[\"\(\'\-\/]*\([a-zA-Z]*\) */\1\
 /g
-</code></pre>
+
+^^^ This is not rendering correctly ^^^ View page source to see the correct words.sed script.</code></pre>
 
 The "split" command partitions an input file into a specified number of files (9 in this case).  In this case, a hash is computed on each input line to determine which output partition the line belongs to.  Importantly, the same input word always gets put in the same partition.   Commands that know how to partition data use the <tt>FMOUTPUT</tt> environment variable to obtain the output filename base.  To that base, they add an extension number for the partition (in this case <tt>.1</tt> through <tt>.9</tt>).  
 
