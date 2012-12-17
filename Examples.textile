@@ -13,7 +13,7 @@ fm store /tmp/*.txt /etext/
 If you want to follow along, you can download a few e-texts from <a href="http://www.gutenberg.org/">Project Gutenberg</a>:
 
 <pre><code>cd /tmp
-for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget http://www.gutenberg.org/dirs/etext05/$f.txt; done
+for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget --user-agent='definitely-not-wget' http://www.gutenberg.org/dirs/etext05/$f.txt; done
 </code></pre>
 
 The remainder of the command is an execution pipeline that is applied to each input file.   While the Unix pipe (<tt>|</tt>) symbol is used, each element of the pipeline is actually passed an input filename (the original or intermediate results) and has its stdout and stderr saved in files.   
