@@ -1,7 +1,7 @@
 No real "installation" is required.  
 
-  # Download the "<a href="http://github.com/mfisk/filemap/raw/master/fm"><tt>fm</tt></a>" command (a Python script) to the computer you will use to launch computations. 
-  # Create a "<a href="http://github.com/mfisk/filemap/raw/master/filemap.conf"><tt>filemap.conf</tt</a>" file describing the nodes you are using. 
+  # Download the <tt>"fm":http://github.com/mfisk/filemap/raw/master/fm</tt> command (a Python script) to the computer you will use to launch computations. 
+  # Create a <tt>"filemap.conf":http://github.com/mfisk/filemap/raw/master/filemap.conf</tt> file describing the nodes you are using. 
   # Run "<tt>fm init</tt>" once to prepare necessary directory structures on each node.   
   # Copy "<tt>fm</tt>" to each node in the computation and make sure it is in your <tt>PATH</tt> on each node.
 
