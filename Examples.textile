@@ -19,13 +19,12 @@ for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget --user-agent='
 The remainder of the command is an execution pipeline that is applied to each input file.  
 
 The first pipeline element uses <i>sed</i> to extract a list of words, one per line, from a text document.  The <i>words.sed</i> script is as follows:
-
-<pre><code>
 ==
+<pre><code>
 s/[\"\(\'\-\/]*\([a-zA-Z]*\) */\1\
 /g
-==
 </code></pre>
+==
 
 The "split" command partitions an input file into a specified number of files (9 in this case).  In this case, a hash is computed on each input line to determine which output partition the line belongs to.  Importantly, the same input word always gets put in the same partition.  
 
