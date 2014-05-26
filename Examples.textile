@@ -1,7 +1,7 @@
 <h2>Word Frequency Example</h2>
 
 The classic map-reduce example is to compute word frequency in a text corpus:
-<pre><code>fm map -i "/etext/*" "sed -f words.sed | split -n 9 |> sort | uniq -c"
+<pre><code>fm map -i "/etext/*" "sed -f words.sed | fm partition -n 9 |> sort | uniq -c"
 </code></pre>
 
 Let's walk through this example step-by-step:  First, the FileMap command is "fm".  You must always specify a sub-command and in this case it is "map", which is used to specify and execute a computation.  The "-i" option specifies a wildcard expression that specifies the input files to process.  These files need to have been stored in advance into the replicated, virtual filesystem provided by FileMap.  To do so, use commands like this:
