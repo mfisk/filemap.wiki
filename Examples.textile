@@ -197,8 +197,7 @@ drwxr-xr-x       2    mfisk    wheel      0 May 26 20:28 /etext/sread10.txt.d/eg
 
 As you see, the output of a map operation is put in a file whose name is the map operation and whose location is a subdirectory of the input file (subdirectories have the same name as the input file, but with a <tt>.d</tt> added to the end).  For example, the input file <tt>/etext/gryms10.txt</tt> was used as an input, the output will be placed in a new subdirectory of  "<tt>gryms10.txt.d</tt>".  Since the command run was "<tt>egrep -o '\S+' | fm partition -Zn 9</tt>", a subdirectory is created from that command string, but in a <a href="http://en.wikipedia.org/wiki/Quoted_printable">Quoted-Printable</a> encoding is used for all but simple alphanumeric characters in the filename.  Thus, the actual path is <tt>/etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/</tt>.
 
-Any command can create multiple output files to support additional downstream parallelism.  "<tt>fm partition</tt>" is one of these "partitioning" commands
-and creates a number of output files numbered <tt>1</tt> through <tt>9</tt>.   (All map commands are run with their current working directory set to the output directory).  
+Any command can create multiple output files to support additional downstream parallelism.  "<tt>fm partition</tt>" is one of these "partitioning" commands and creates a number of output files numbered <tt>1</tt> through <tt>9</tt>.   (All map commands are run with their current working directory set to the output directory).  
 
 In addition, you may find files with the names <tt>stdout</tt> or <tt>.stderr</tt> if the process wrote to stdout or stderr.  Finally, a <tt>.status</tt> file is created at completion containing statistics about the execution of the process.  
 
