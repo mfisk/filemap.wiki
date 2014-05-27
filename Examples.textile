@@ -10,13 +10,15 @@ Let's walk through this example step-by-step:  First, the FileMap command is "fm
 fm store /tmp/*.txt /etext/
 </code></pre>
 
-If you want to follow along, you can download a few e-texts from <a href="http://www.gutenberg.org/">Project Gutenberg</a>:
+If you want to follow along, you can download a few e-texts from <a href="http://www.gutenberg.org/">Project Gutenberg</a>
+(Mac users can use <code>curl -O</code> instead of wget); 
 
 <pre><code>cd /tmp
 for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget --user-agent http://gutenberg.readingroo.ms/etext05/$f.txt; done
 </code></pre>
 
-(Mac users can use <code>curl -O</code> instead of wget.)  The remainder of the command is an execution pipeline that is applied to each input file.  
+
+The remainder of the command is an execution pipeline that is applied to each input file.  
 
 The first pipeline element uses <i>egrep</i> to extract a list of words, one per line, from a text document.  
 
