@@ -14,7 +14,7 @@ If you want to follow along, you can download a few e-texts from <a href="http:/
 (Mac users can use <code>curl -O</code> instead of wget); 
 
 <pre><code>cd /tmp
-for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget --user-agent http://gutenberg.readingroo.ms/etext05/$f.txt; done
+for f in shplk10 sread10 spoem10 mysky10 leave10 gryms10; do wget http://gutenberg.readingroo.ms/etext05/$f.txt; done
 </code></pre>
 
 
@@ -33,167 +33,174 @@ Finally, the output of each sorted partition is piped to a "<tt>uniq -c</tt>" in
 Let's do some directory listings to look at the input and intermediate files.  The format is very similar to traditional POSIX <tt>ls</tt>, but with a few differences.  First, the second column, which would be a hard-link count normally, shows which nodes contained the file or directory (<tt>*</tt> means all nodes).  If more than one node contains a file of the same size, permissions, and ownership, then the file's modification time is not shown (since it is unlikely to be the same for all nodes).  Also, directories are always considered to have a 0 size.
 
 <pre style="height: 300px; overflow: scroll">
-$ ./fm ls -n /etext/* /etext/* /etext/*/* /etext/*/*/* /etext/*/*/*/* /etext/*/*/*/*/* /reduce/*/* /reduce/*/*/* reduce/*/*/*/* reduce/*/*/*/*/*  | grep '^-'
--rw-r--r--     20a    mfisk    ydata  8.3e4 May 18  2003 /etext/gryms10.txt
--rwxrwxr-x     20a    mfisk    ydata  8.9e4 Jan 02 17:25 /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0
--rwxrwxr-x 10b,20a    mfisk    ydata      0            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 20a,24a    mfisk    ydata  1.6e4            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 20a,26a    mfisk    ydata  1.1e4            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,20a    mfisk    ydata  8.9e3            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 20a,21a    mfisk    ydata  7.6e3            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,20a    mfisk    ydata  7.2e3            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r-- 10b,20a    mfisk    ydata    1e4            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r-- 10b,20a    mfisk    ydata  9.7e3            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 20a,32a    mfisk    ydata  5.8e3            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 20a,29a    mfisk    ydata  1.3e4            - /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     20a    mfisk    ydata  2.4e2 Jan 02 17:25 /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     20a    mfisk    ydata      0 Jan 02 17:25 /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     20a    mfisk    ydata  2.2e2 Jan 02 17:25 /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/status
--rwxrwxr-x     20a    mfisk    ydata      0 Jan 02 17:25 /etext/gryms10.txt.d/egrep=20-o=20=27=5cS=2b=27/stderr
--rw-r--r--     23a    mfisk    ydata  1.2e5 Jun 28  2003 /etext/mysky10.txt
--rwxrwxr-x     23a    mfisk    ydata  1.3e5 Jan 02 17:25 /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0
--rwxrwxr-x 10b,23a    mfisk    ydata      0            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 23a,24a    mfisk    ydata  2.1e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 23a,26a    mfisk    ydata  1.7e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 21a,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,23a    mfisk    ydata  1.2e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r-- 10b,23a    mfisk    ydata  1.4e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r-- 10b,23a    mfisk    ydata  1.2e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 23a,32a    mfisk    ydata  9.7e3            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 23a,29a    mfisk    ydata  1.8e4            - /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     23a    mfisk    ydata  2.5e2 Jan 02 17:26 /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:26 /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     23a    mfisk    ydata  2.3e2 Jan 02 17:25 /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:25 /etext/mysky10.txt.d/egrep=20-o=20=27=5cS=2b=27/stderr
--rw-r--r--     23a    mfisk    ydata  5.4e5 Jul 25  2003 /etext/shplk10.txt
--rwxrwxr-x     23a    mfisk    ydata  5.7e5 Jan 02 17:25 /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0
--rwxrwxr-x 10b,23a    mfisk    ydata      0            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 23a,24a    mfisk    ydata  8.4e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 23a,26a    mfisk    ydata  7.5e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,23a    mfisk    ydata  6.2e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 21a,23a    mfisk    ydata    6e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,23a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r-- 10b,23a    mfisk    ydata  7.6e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r-- 10b,23a    mfisk    ydata  6.3e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 23a,32a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 23a,29a    mfisk    ydata  6.9e4            - /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     23a    mfisk    ydata  2.4e2 Jan 02 17:25 /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:25 /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     23a    mfisk    ydata  2.3e2 Jan 02 17:25 /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:25 /etext/shplk10.txt.d/egrep=20-o=20=27=5cS=2b=27/stderr
--rwxrwxr-x     23a    mfisk    ydata  5.7e5 Jan 02 17:22 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0
--rwxrwxr-x 10b,23a    mfisk    ydata      0            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 23a,24a    mfisk    ydata  8.4e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 23a,26a    mfisk    ydata  7.5e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,23a    mfisk    ydata  6.2e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 21a,23a    mfisk    ydata    6e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,23a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r-- 10b,23a    mfisk    ydata  7.6e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r-- 10b,23a    mfisk    ydata  6.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 23a,32a    mfisk    ydata  4.3e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 23a,29a    mfisk    ydata  6.9e4            - /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     23a    mfisk    ydata  2.4e2 Jan 02 17:23 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:23 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     23a    mfisk    ydata  2.3e2 Jan 02 17:22 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/status
--rwxrwxr-x     23a    mfisk    ydata      0 Jan 02 17:22 /etext/shplk10.txt.d/sed=20=2Df=20=7Emfisk=2Fwords=2Esed/stderr
--rw-r--r--     10b    mfisk    ydata  1.5e5 Jul 02  2003 /etext/spoem10.txt
--rwxrwxr-x     10b    mfisk    ydata  1.6e5 Jan 02 17:25 /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0
--rwxrwxr-x       *    mfisk    ydata      0            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 10b,24a    mfisk    ydata  2.9e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 10b,26a    mfisk    ydata  2.1e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,10b    mfisk    ydata  1.6e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 10b,21a    mfisk    ydata  1.5e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,10b    mfisk    ydata  1.2e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r--       *    mfisk    ydata  1.9e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r--       *    mfisk    ydata  1.5e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 10b,32a    mfisk    ydata  1.1e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 10b,29a    mfisk    ydata    2e4            - /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     10b    mfisk    ydata  2.4e2 Jan 02 17:25 /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:25 /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:25 /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:25 /etext/spoem10.txt.d/egrep=20-o=20=27=5cS=2b=27/stderr
--rw-r--r--     18a    mfisk    ydata  6.9e5 Sep 03  2003 /etext/sread10.txt
--rwxrwxr-x     18a    mfisk    ydata  7.3e5 Jan 02 17:25 /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0
--rwxrwxr-x 10b,18a    mfisk    ydata      0            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/0
--rw-rw-r-- 18a,24a    mfisk    ydata  1.3e5            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/1
--rw-rw-r-- 18a,26a    mfisk    ydata  1.1e5            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/2
--rw-rw-r-- 10a,18a    mfisk    ydata  7.2e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/3
--rw-rw-r-- 18a,21a    mfisk    ydata  6.8e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/4
--rw-rw-r-- 10a,18a    mfisk    ydata  5.7e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/5
--rw-rw-r-- 10b,18a    mfisk    ydata  8.1e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/6
--rw-rw-r-- 10b,18a    mfisk    ydata  6.7e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/7
--rw-rw-r-- 18a,32a    mfisk    ydata    5e4            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/8
--rw-rw-r-- 18a,29a    mfisk    ydata    1e5            - /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/9
--rw-rw-r--     18a    mfisk    ydata  2.4e2 Jan 02 17:25 /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/status
--rwxrwxr-x     18a    mfisk    ydata      0 Jan 02 17:25 /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/0.d/fm=20partition=20=2Dn=209/stderr
--rw-rw-r--     18a    mfisk    ydata  2.3e2 Jan 02 17:25 /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/status
--rwxrwxr-x     18a    mfisk    ydata      0 Jan 02 17:25 /etext/sread10.txt.d/egrep=20-o=20=27=5cS=2b=27/stderr
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/0
--rw-rw-r--     10b    mfisk    ydata    2e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/stderr
--rwxrwxr-x     24a    mfisk    ydata  2.8e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/0
--rw-rw-r--     24a    mfisk    ydata  2.1e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/status
--rwxrwxr-x     24a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/stderr
--rwxrwxr-x     26a    mfisk    ydata  2.3e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/0
--rw-rw-r--     26a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/status
--rwxrwxr-x     26a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/stderr
--rwxrwxr-x     10a    mfisk    ydata  1.7e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/0
--rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/status
--rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/stderr
--rwxrwxr-x     21a    mfisk    ydata  1.6e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/0
--rw-rw-r--     21a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/status
--rwxrwxr-x     21a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/stderr
--rwxrwxr-x     10a    mfisk    ydata  1.3e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/0
--rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/status
--rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/stderr
--rwxrwxr-x     10b    mfisk    ydata    2e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/0
--rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/stderr
--rwxrwxr-x     10b    mfisk    ydata  1.7e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/0
--rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/stderr
--rwxrwxr-x     32a    mfisk    ydata  1.2e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/0
--rw-rw-r--     32a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/status
--rwxrwxr-x     32a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/stderr
--rwxrwxr-x     29a    mfisk    ydata  2.2e5 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/0
--rw-rw-r--     29a    mfisk    ydata  2.3e2 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/status
--rwxrwxr-x     29a    mfisk    ydata      0 Jan 02 17:26 /reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/stderr
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/0.d/uniq=20=2Dc/0
--rw-rw-r--     10b    mfisk    ydata    2e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/0.d/uniq=20=2Dc/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/0/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     24a    mfisk    ydata  4.1e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/0.d/uniq=20=2Dc/0
--rw-rw-r--     24a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/0.d/uniq=20=2Dc/status
--rwxrwxr-x     24a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/1/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     26a    mfisk    ydata  3.9e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/0.d/uniq=20=2Dc/0
--rw-rw-r--     26a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/0.d/uniq=20=2Dc/status
--rwxrwxr-x     26a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/2/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     10a    mfisk    ydata  3.7e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/0.d/uniq=20=2Dc/0
--rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/0.d/uniq=20=2Dc/status
--rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/3/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     21a    mfisk    ydata    4e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/0.d/uniq=20=2Dc/0
--rw-rw-r--     21a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/0.d/uniq=20=2Dc/status
--rwxrwxr-x     21a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/4/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     10a    mfisk    ydata  3.7e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/0.d/uniq=20=2Dc/0
--rw-rw-r--     10a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/0.d/uniq=20=2Dc/status
--rwxrwxr-x     10a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/5/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     10b    mfisk    ydata  3.7e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/0.d/uniq=20=2Dc/0
--rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/0.d/uniq=20=2Dc/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/6/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     10b    mfisk    ydata  3.9e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/0.d/uniq=20=2Dc/0
--rw-rw-r--     10b    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/0.d/uniq=20=2Dc/status
--rwxrwxr-x     10b    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/7/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     32a    mfisk    ydata  3.7e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/0.d/uniq=20=2Dc/0
--rw-rw-r--     32a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/0.d/uniq=20=2Dc/status
--rwxrwxr-x     32a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/8/0.d/uniq=20=2Dc/stderr
--rwxrwxr-x     29a    mfisk    ydata  3.9e4 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/0.d/uniq=20=2Dc/0
--rw-rw-r--     29a    mfisk    ydata  2.3e2 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/0.d/uniq=20=2Dc/status
--rwxrwxr-x     29a    mfisk    ydata      0 Jan 02 17:26 reduce/0du3dWjGBIYbiA+PW1c9tOIUch8/9/0.d/uniq=20=2Dc/stderr
+$ ./fm ls -l /etext/* /etext/* /etext/*/* /etext/*/*/* /etext/*/*/*/* /etext/*/*/*/*/* /reduce/*/* /reduce/*/*/* reduce/*/*/*/* reduce/*/*/*/*/* 
+-rw-r--r--       1    mfisk    wheel  8.3e4 May 26 20:27 /etext/gryms10.txt
+drwxr-xr-x       3    mfisk    wheel      0 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxrwxr-x       2    mfisk    wheel      0 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.4e2 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-r--r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel    9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-r--r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-r--r--       1    mfisk    wheel  8.8e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel  8.8e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-r--r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel  8.9e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-r--r--       1    mfisk    wheel  8.7e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel  8.7e3 May 26 20:28 /etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel  3.1e2 May 26 20:27 /etext/leave10.txt
+drwxr-xr-x       3    mfisk    wheel      0 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxrwxr-x       2    mfisk    wheel      0 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.4e2 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-r--r--       1    mfisk    wheel     15 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel     15 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel     31 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel     49 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-r--r--       1    mfisk    wheel     23 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel     23 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-r--r--       1    mfisk    wheel     43 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel     43 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-r--r--       1    mfisk    wheel     39 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-rw-r--       1    mfisk    wheel     39 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel     25 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel     25 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel     40 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-r--r--       1    mfisk    wheel     41 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel     41 May 26 20:28 /etext/leave10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel  1.2e5 May 26 20:27 /etext/mysky10.txt
+drwxr-xr-x       2    mfisk    wheel      0 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxrwxr-x       3    mfisk    wheel      0 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.3e2 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-rw-r--       1    mfisk    wheel  1.4e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       2    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-r--r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       2    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-r--r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel  1.3e4 May 26 20:28 /etext/mysky10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel  5.4e5 May 26 20:27 /etext/shplk10.txt
+drwxr-xr-x       3    mfisk    wheel      0 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxrwxr-x       2    mfisk    wheel      0 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.3e2 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-r--r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-r--r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-r--r--       1    mfisk    wheel    6e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel    6e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-r--r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel    6e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-r--r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel  5.9e4 May 26 20:28 /etext/shplk10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel  1.5e5 May 26 20:27 /etext/spoem10.txt
+drwxr-xr-x       3    mfisk    wheel      0 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxrwxr-x       3    mfisk    wheel      0 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.3e2 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-r--r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       2    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-r--r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-r--r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-r--r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-rw-r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       1    mfisk    wheel  1.6e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       2    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-r--r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel  1.5e4 May 26 20:28 /etext/spoem10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel  6.9e5 May 26 20:27 /etext/sread10.txt
+drwxrwxr-x       3    mfisk    wheel      0 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+drwxr-xr-x       2    mfisk    wheel      0 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9
+-rw-rw-r--       1    mfisk    wheel  4.3e2 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/.status
+-rw-rw-r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-r--r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/1
+-rw-rw-r--       2    mfisk    wheel  7.1e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/2
+-rw-rw-r--       2    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/3
+-rw-rw-r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/4
+-rw-rw-r--       1    mfisk    wheel  7.1e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-r--r--       1    mfisk    wheel  7.1e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/5
+-rw-rw-r--       1    mfisk    wheel  7.1e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-r--r--       1    mfisk    wheel  7.1e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/6
+-rw-rw-r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-r--r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/7
+-rw-rw-r--       2    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/8
+-rw-rw-r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-r--r--       1    mfisk    wheel    7e4 May 26 20:28 /etext/sread10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/9
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/1.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  3.7e3 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/1.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/2.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  3.4e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/2.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/3.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  2.8e3 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/3.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/4.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  4.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/4.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/5.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  7.7e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/5.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/6.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  6.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/6.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/7.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  2.2e3 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/7.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.6e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/8.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  6.4e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/8.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.7e2 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/9.gz.d/.status
+-rwxrwxr-x       1    mfisk    wheel  2.1e3 May 26 20:01 /reduce/8ZK_Y1We+F+bZgOw2UOCASWkdKY/9.gz.d/.stderr
+-rw-rw-r--       1    mfisk    wheel  3.7e2 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/1.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     33 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/1.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.7e2 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/4.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     11 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/4.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.7e2 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/7.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     11 May 26 19:55 /reduce/CmzfKx4ssUTOhoa1v9AdvIQ5WSU/7.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/1.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     33 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/1.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/4.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     11 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/4.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/7.part.d/.status
+-rwxrwxr-x       1    mfisk    wheel     11 May 26 19:55 /reduce/CqBdkbXk3f6zW7i7KS8rUijPLcg/7.part.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/1.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/1.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.9e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/2.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/2.d/stdout
+-rw-rw-r--       1    mfisk    wheel    4e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/3.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/3.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.9e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/4.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/4.d/stdout
+-rw-rw-r--       1    mfisk    wheel    4e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/5.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/5.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/6.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/6.d/stdout
+-rw-rw-r--       1    mfisk    wheel    4e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/7.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/7.d/stdout
+-rw-rw-r--       1    mfisk    wheel    4e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/8.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/8.d/stdout
+-rw-rw-r--       1    mfisk    wheel  3.8e2 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/9.d/.status
+-rwxrwxr-x       1    mfisk    wheel  1.2e5 May 26 20:29 /reduce/kq2UkU19e69VOYYz664xljATcmw/9.d/stdout
+4.2 MB
 </pre>
 
-As you see, the output of a map operation is put in a file whose name is the map operation and whose location is a subdirectory of the input file (subdirectories have the same name as the input file, but with a <tt>.d</tt> added to the end).  For example, the input file <tt>/etext/gryms10.txt</tt> was used as an input, the output will be under "<tt>gryms10.txt.d</tt>".  Since the command run was "<tt>sed -f ~/words.sed</tt>" operation, the <i>stdout</i> of that operation would be "<tt>/etext/gryms10.txt.d/sed -f ~/words.sed/0</tt>".  To simplify filenames, the <a href="http://en.wikipedia.org/wiki/Quoted_printable">Quoted-Printable</a> encoding is used for all but simple alphanumeric characters in the filename.  Thus, the actual file name is <tt>egrep=20-o=20=27=5cS=2b=27/0</tt>.  In addition, you will find a file with the name <tt>stderr</tt> that contains the <i>stderr</i> output from the process and a <tt>status</tt> file created at completion containing statistics about the execution of the process.  At the completion of a map operation, any <tt>stderr</tt> files for any stage of the entire pipeline are displayed. 
+As you see, the output of a map operation is put in a file whose name is the map operation and whose location is a subdirectory of the input file (subdirectories have the same name as the input file, but with a <tt>.d</tt> added to the end).  For example, the input file <tt>/etext/gryms10.txt</tt> was used as an input, the output will be placed in a new subdirectory of  "<tt>gryms10.txt.d</tt>".  Since the command run was "<tt>egrep -o '\S+' | fm partition -Zn 9</tt>", a subdirectory is created from that command string, but in a <a href="http://en.wikipedia.org/wiki/Quoted_printable">Quoted-Printable</a> encoding is used for all but simple alphanumeric characters in the filename.  Thus, the actual path is <tt>/etext/gryms10.txt.d/egrep+-o+=5CS=2B+=7C+fm+partition+-Zn+9/</tt>.
 
-Since the output of the <tt>sed</tt> stage was used as input to the "<tt>fm partition</tt>" stage, a "<tt>sed=20=2Df=20words=2Esed/0.d</tt>" directory is created.  Any command can create multiple output files to support additional downstream parallelism.  "<tt>fm partition</tt>" is one of these "partitioning" commands.  So in addition to the <tt>0</tt> file for <tt>stdout</tt>, "<tt>fm partition</tt>" creates a number of output files numbered <tt>1</tt> through <tt>9</tt>.   (All map commands are run with their current working directory set to the output directory).  
+Any command can create multiple output files to support additional downstream parallelism.  "<tt>fm partition</tt>" is one of these "partitioning" commands
+and creates a number of output files numbered <tt>1</tt> through <tt>9</tt>.   (All map commands are run with their current working directory set to the output directory).  
+
+In addition, you may find files with the names <tt>stdout</tt> or <tt>.stderr</tt> if the process wrote to stdout or stderr.  Finally, a <tt>.status</tt> file is created at completion containing statistics about the execution of the process.  
 
 The shuffle operator, "<tt>&lt;</tt>" (visualize the symbol as a fan-out) redistributes the data so that all files from the previous stage of the pipeline with the same basename reside on the same node for the reduce operation.  The reduce operation itself is placed in a new directory since it is derived from multiple inputs.  Each stage of a pipeline is called a <i>job</i> and the "<tt>fm jobs</tt>" command will list any currently-running jobs.  The reduce output is placed in a subdirectory in <tt>/reduce</tt> which is named by the job-id.  (Job IDs are digests of the internal job description files which can be found in <tt>/jobs</tt>).  Reduce operations are run with a list of files as their arguments.  In our case, one instance of <tt>sort</tt> will get all of the <tt>0</tt> inputs, another instance will get all of the <tt>1</tt> inputs, and so on.
 
