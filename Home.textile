@@ -1,5 +1,8 @@
 FileMap is a file-based map-reduce system for data-parallel computation.
 
+<b>Learn More</b>: [[Examples]] | [[Installation]]
+<b>Reporting Problems</b>: <a href="http://code.google.com/p/filemap/issues/list">Issue tracking</a> is hosted at Google Code.
+
 <h2>Why Map-Reduce?</h2>
 
 The map-reduce method of parallel computing was introduced by Google and further popularized by open source implementations like Hadoop, Disco, and others.  Map-Reduce is remarkable in its simplicity and scalability.  Traditional parallel environments have been based either on explicit message-passing APIs or on the appearance of a global shared-memory system.   In contrast, Map-Reduce provides a rigid data-flow model in which the user need only write discrete kernel functions that fit within that dataflow.  This restrictive model does not support many communication patterns in parallel codes.  However, it is sufficient for a large number of data-intensive computing tasks.   In return for accepting these restrictions, programmers can write simple, serial functions that a map-reduce run-time can parallelize very effectively.
@@ -32,4 +35,3 @@ FileMap is developed around several defining themes:
   ** Use existing file systems & access control systems
 
 
-<b>Learn More</b>: [[Examples]] | [[Installation]]
