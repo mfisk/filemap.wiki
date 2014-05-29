@@ -14,6 +14,15 @@ No real "installation" is required.
 * rsync
 * bash
 
+<h3>SSH setup</h3>
+
+If you're using ssh (the default) to communicate between nodes, you will need to setup some form of authentication that doesn't prompt you for a password each time.  There are several options:
+  * Use an ssh agent and setup an authorized_key
+  * As root, configure HostbasedAuthentication
+  * Use a single sign-on infrastructure like Kerberos
+
+Also, for best performance, reconfigure your nodes' <tt>sshd_config</tt> file to set <tt>MaxStartups</tt> to a number larger than the number of nodes in your cluster configuration.  Otherwise, sshd rate-limiting may hurt the performance of replication and shuffle operations.
+
 
 
 
