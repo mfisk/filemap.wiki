@@ -17,9 +17,9 @@ No real "installation" is required.
 <h3>SSH setup</h3>
 
 If you're using ssh (the default) to communicate between nodes, you will need to setup some form of authentication that doesn't prompt you for a password each time.  There are several options:
-  * Use an ssh agent and setup an authorized_key
-  * As root, configure HostbasedAuthentication
-  * Use a single sign-on infrastructure like Kerberos
+  * Use an ssh keypair (private public key). Spread the private key all worker hosts as well as the "master". Add the public key to all hosts' `authorized_keys` file.
+  * As root, configure HostbasedAuthentication.
+  * Use a single sign-on infrastructure like Kerberos.
 
 Also, for best performance, reconfigure your nodes' <tt>sshd_config</tt> file to set <tt>MaxStartups</tt> to a number larger than the number of nodes in your cluster configuration.  Otherwise, sshd rate-limiting may hurt the performance of replication and shuffle operations.
 
