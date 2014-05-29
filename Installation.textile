@@ -1,4 +1,4 @@
-No real "installation" is required.  
+No real "installation" is required. 
 
   # Download the <tt>"fm":http://github.com/mfisk/filemap/raw/master/fm</tt> command (a Python script) to the computer you will use to launch computations. 
   # Create a <tt>"filemap.conf":http://github.com/mfisk/filemap/raw/master/filemap.conf</tt> file describing the nodes you are using. 
@@ -9,6 +9,7 @@ You can download a <a href="http://github.com/mfisk/filemap/tarball/master">tarb
 
 <h3>Dependencies</h3>
 
+* Linux
 * Python >= 2.4 (requires subprocess module)
 * OpenSSH
 * rsync
