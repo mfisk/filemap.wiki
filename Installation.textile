@@ -1,11 +1,10 @@
 No real "installation" is required. 
 
   # Download the <tt>"fm":http://github.com/mfisk/filemap/raw/master/fm</tt> command (a Python script) to the computer you will use to launch computations. 
+     ** You can also download a <a href="http://github.com/mfisk/filemap/tarball/master">tarball</a>
   # Create a <tt>"filemap.conf":http://github.com/mfisk/filemap/raw/master/filemap.conf</tt> file describing the nodes you are using. 
   # Run "<tt>fm init</tt>" once to prepare necessary directory structures on each node.   
   # Copy "<tt>fm</tt>" to each node in the computation and make sure it is in your <tt>PATH</tt> on each node.
-
-You can download a <a href="http://github.com/mfisk/filemap/tarball/master">tarball</a> of the current code.
 
 <h3>Dependencies</h3>
 
@@ -15,11 +14,6 @@ You can download a <a href="http://github.com/mfisk/filemap/tarball/master">tarb
 * rsync
 * bash
 
-<h3>Download</h3>
-
-You can download this project in either <a href="http://github.com/mfisk/filemap/zipball/master">zip</a> or <a href="http://github.com/mfisk/filemap/tarball/master">tar</a> formats.
-
-You can <a href="http://github.com/mfisk/filemap">browse the source</a>, clone it with <a href="http://git-scm.org/">Git</a>.
 
 
 
