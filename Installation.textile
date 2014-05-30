@@ -2,7 +2,7 @@ No real "installation" is required.
 
   # Download the <tt>"fm":http://github.com/mfisk/filemap/raw/master/fm</tt> command (a Python script) to the computer you will use to launch computations. 
      ** You can also download a <a href="http://github.com/mfisk/filemap/tarball/master">tarball</a>
-     ** You may want to pick an <a href="https://github.com/mfisk/filemap/tree/v2.0">older release</a> rather than the current devel version
+     ** You may want to pick an <a href="https://github.com/mfisk/filemap/releases">older release</a> rather than the current devel version
   # Create a <tt>"filemap.conf":http://github.com/mfisk/filemap/raw/master/filemap.conf</tt> file describing the nodes you are using. 
   # Run "<tt>fm init</tt>" once to prepare necessary directory structures on each node.   
   # Copy "<tt>fm</tt>" to each node in the computation and make sure it is in your <tt>PATH</tt> on each node.
