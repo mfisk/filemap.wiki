@@ -7,8 +7,8 @@ The map-reduce method of parallel computing was introduced by Google and further
 FileMap is developed around several defining themes:
 
   *  File-based, rather than tuple-based processing.
-  **  Rather than having to provide routines that parse input data in to (key,value) pairs, your code can operate directly on input data files. If you want the first stage to be a canonicalization of data to (key,value) strings, you can still do that, but it's not required
-  ** Binary files (like ''pcap'' files) need not be expensively canonicalized into a string representation before processing 
+      *  Rather than having to provide routines that parse input data in to (key,value) pairs, your code can operate directly on input data files. If you want the first stage to be a canonicalization of data to (key,value) strings, you can still do that, but it's not required
+      * Binary files (like ''pcap'' files) need not be expensively canonicalized into a string representation before processing 
   *  Language & tool-chain agnostic.  
    * Reuse existing domain-specific and POSIX file processing tools.  
    * Processing elements are executable programs rather than Java classes like Hadoop. This means you can use existing tools like ''grep'',  ''awk'', and "tcpdump" in your processing.  
