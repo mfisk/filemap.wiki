@@ -1,8 +1,10 @@
 In our [CloudDP paper](http://csr.lanl.gov/pubs/filemap-clouddp14.pdf) we compared performance across a variety of platforms:
- * a single laptop
- * a 48-core SMP 
- * a 1000-node Hadoop cluster
- * a distributed cloud
+ * Single laptop
+ * 48-core SMP 
+ * 1000-node Hadoop cluster
+ * A *very* heterogeneous cloud (63 computers with 184 total hardware threads running 4 different Linux distributions across 5 different U.S. cities and including 3 separate small clusters, 2
+virtual machines at a commercial cloud hosting service, and
+a network of workstations in a computer lab.)
 
 Our data was a 22GB, 87 million record climate dataset partitioned into 100 shards.  The workload was a histogram computed using the cut and awk.   
 
