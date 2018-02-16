@@ -1,3 +1,9 @@
+In our [CloudDP paper](http://csr.lanl.gov/pubs/filemap-clouddp14.pdf) we compared performance across a variety of platforms:
+ * a single laptop
+ * a 48-core SMP 
+ * a 1000-node Hadoop cluster
+ * a distributed cloud
+
 Platform | Baseline Description | Baseline Time | FileMap Time | Speedup | Comments
 -------- | ------------------- | ----- | ----- | ---- | -------
 Laptop   | Serial              | 315.7 | 410.6 | 0.8x | No opportunity for parallelism
