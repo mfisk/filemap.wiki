@@ -4,10 +4,12 @@ In our [CloudDP paper](http://csr.lanl.gov/pubs/filemap-clouddp14.pdf) we compar
  * a 1000-node Hadoop cluster
  * a distributed cloud
 
-We showed that on the Hadoop cluster, Filemap was twice as fast than Hadoop streaming
+Our data was a 22GB, 87 million record climate dataset partitioned into 100 shards.  The workload was a histogram computed using the cut and awk.   
+
+We showed that on the Hadoop cluster, *Filemap was twice as fast than Hadoop streaming*.
 
 Platform | Baseline Description | Baseline Time | FileMap Time | Speedup | Comments
--------- | ------------------- | ----- | ----- | ---- | -------
+-------- | ------------------- | -----: | -----: | ----: | -------
 Laptop   | Serial              | 315.7 | 410.6 | 0.8x | No opportunity for parallelism; FileMap scheduler adds some inefficiency
 Laptop   | Serial (gzip)       | 227.4 | 378.5 | 0.6x | FileMap scheduler attempts to run second process; results in disk thrashing
 SMP      | Serial              | 246.3 | 236.4 | 1x   | On this SMP, disk I/O is the bottleneck so parallelism doesn't help
