@@ -11,7 +11,7 @@ No real "installation" is required.
 
 * Linux
 * Python >= 2.4 (requires subprocess module) or 3.x
-* OpenSSH
+* OpenSSH (or some other remote shell mechanism.  "SLURM":https://slurm.schedmd.com/ support is experimental)
 * rsync
 * bash
 
@@ -19,8 +19,8 @@ No real "installation" is required.
 
 If you're using ssh (the default) to communicate between nodes, you will need to setup some form of authentication that doesn't prompt you for a password each time.  There are several options:
   * Use an ssh keypair (private public key). Spread the private key all worker hosts as well as the "master". Add the public key to all hosts' `authorized_keys` file.  Then use ssh-agent to cache the keys in memory:
-     ** ssh-agent $SHELL
-     ** ssh-add  
+     ** <tt>ssh-agent $SHELL</tt>
+     ** <tt>ssh-add</tt>  
   * As root, configure HostbasedAuthentication.
   * Use a single sign-on infrastructure like Kerberos.
 
