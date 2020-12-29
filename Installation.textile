@@ -24,7 +24,7 @@ If you're using ssh (the default) to communicate between nodes, you will need to
   * As root, configure HostbasedAuthentication.
   * Use a single sign-on infrastructure like Kerberos.
 
-Also, for best performance, reconfigure your nodes' <tt>sshd_config</tt> file to set <tt>MaxStartups</tt> to a number larger than the number of nodes in your cluster configuration.  Otherwise, sshd rate-limiting may hurt the performance of replication and shuffle operations.
+Also, for best performance, reconfigure your nodes' <tt>sshd_config</tt> file to set <tt>MaxStartups</tt> to a number larger than the number of nodes in your cluster configuration.  Otherwise, sshd rate-limiting may hurt the performance of replication and shuffle operations.   <tt>MaxStartups</tt> defaults to only allowing 10 new as-yet-unauthenticated connections at a time. 
 
 
 
