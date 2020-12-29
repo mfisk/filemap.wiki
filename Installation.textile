@@ -18,7 +18,9 @@ No real "installation" is required.
 <h3>SSH setup</h3>
 
 If you're using ssh (the default) to communicate between nodes, you will need to setup some form of authentication that doesn't prompt you for a password each time.  There are several options:
-  * Use an ssh keypair (private public key). Spread the private key all worker hosts as well as the "master". Add the public key to all hosts' `authorized_keys` file.
+  * Use an ssh keypair (private public key). Spread the private key all worker hosts as well as the "master". Add the public key to all hosts' `authorized_keys` file.  Then use ssh-agent to cache the keys in memory:
+     * ssh-agent $SHELL
+     * ssh-add  
   * As root, configure HostbasedAuthentication.
   * Use a single sign-on infrastructure like Kerberos.
 
