@@ -10,7 +10,7 @@ No real "installation" is required.
 <h3>Dependencies</h3>
 
 * Linux
-* Python >= 2.4 (requires subprocess module)
+* Python >= 2.4 (requires subprocess module) or 3.x
 * OpenSSH
 * rsync
 * bash
