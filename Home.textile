@@ -1,5 +1,5 @@
 FileMap is a file-based map-reduce system for data-parallel computation.  If you're familiar with Hadoop (including Hadoop Streaming), you can think of FileMap as a lightweight, high-performance, zero-install alternative.   When combined with <a href="https://github.com/mfisk/db">DB</a>, it can be used for SQL analytics (like Hive with Hadoop).
 
-<b>Learn More</b>: [[Examples]] | [[Performance]] | [[Installation]] | [[Features]] | <a href="http://csr.lanl.gov/pubs/filemap-clouddp14.pdf">FileMap workshop paper</a><br>
+<b>Learn More</b>: [[Examples]] | [[Performance]] | [[Installation]] | [[Features]] | <a href="https://web.archive.org/web/20161221075750id_/http://csr.lanl.gov/pubs/filemap-clouddp14.pdf">FileMap workshop paper</a><br>
 <b>Get Involved</b>: <a href="https://github.com/mfisk/filemap/issues">Issue tracking</a> | <a href="https://github.com/mfisk/filemap">Code</a>
 
